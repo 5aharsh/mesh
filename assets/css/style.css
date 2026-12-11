@@ -1,93 +1,328 @@
+:root {
+    color-scheme: dark;
+    --bg: rgb(30, 41, 59);
+    --panel: rgb(20, 28, 41);
+    --text: rgb(245, 222, 179);
+    --muted: rgb(148, 163, 184);
+    --link: rgb(160, 208, 240);
+    --accent: rgb(26, 128, 196);
+    --accent-soft: rgba(26, 128, 196, 0.18);
+    --warning: rgb(251, 191, 36);
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 body {
-    padding: 0;
-    background-color: rgb(30, 41, 59);
-    color: rgb(245, 222, 179);
+    margin: 0;
+    padding: 0 0 2.5rem;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 0 0 var(--radius) 0;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+.head,
+.search,
+.app {
+    background-color: var(--panel);
+    border-radius: var(--radius);
+    margin: 1.25rem auto;
+    max-width: 1400px;
+    width: calc(100% - 2.5rem);
 }
 
 .head {
-    background-color: rgb(20, 28, 41);
-    border-radius: 10px;
-    padding: 20px 40px;
-    margin: 20px 20px;
+    padding: 1.25rem 2.5rem;
+}
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.crumb {
+    color: var(--link);
+    text-decoration: none;
+    border-radius: 4px;
+    padding: 0.1rem 0.25rem;
+}
+
+.crumb:hover {
+    background-color: var(--accent-soft);
+}
+
+.crumb.current {
+    color: var(--muted);
+}
+
+.sep {
+    color: var(--muted);
+    user-select: none;
+}
+
+.title {
+    font-size: 1.5rem;
+    margin: 0.5rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.main {
+    max-width: 1400px;
 }
 
 .search {
-    background-color: rgb(20, 28, 41);
-    border-radius: 10px;
-    padding: 20px 40px;
-    margin: 10px 20px;
-    display: grid;
-    grid-template-columns: 15% 70% 15%;
-    gap: 10px;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
 }
 
-.search #category, .search #search-text, .search #search-btn {
-    font-size: 1.2em;
-    padding: 5px;
+.search select,
+.search input[type="search"],
+.search button {
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background-color: rgb(15, 23, 42);
+    color: var(--text);
+    min-width: 0;
+}
+
+.search select {
+    flex: 0 0 auto;
+}
+
+.search input[type="search"] {
+    flex: 1 1 14rem;
+}
+
+.search button {
+    flex: 0 0 auto;
+    cursor: pointer;
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.search button:hover {
+    filter: brightness(1.1);
+}
+
+.status {
+    max-width: 1400px;
+    margin: 0 auto 0.5rem;
+    width: calc(100% - 2.5rem);
+    padding: 0 2.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    min-height: 1.35rem;
 }
 
 .app {
-    background-color: rgb(20, 28, 41);
-    border-radius: 10px;
-    padding: 40px;
-    margin: 20px 20px;
-}
-
-a {
-    color: rgb(160, 208, 240);
-    text-decoration: none;
-    transition: all 0.3s ease-in-out;
-    text-shadow: 1px 1px 1px #000;
+    padding: 2rem;
 }
 
 .directory-list {
-    list-style-type: none;
-    padding: 0px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.75rem;
 }
 
-.directory-list a {
-    outline: 2px solid rgba(26, 128, 196);
-    border-radius: 3px;
-    display: inline-block;
-    padding: 15px 20px 20px 20px;
+.directory-item {
+    margin: 0;
+    min-width: 0;
+}
+
+.directory-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--link);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    text-shadow: 1px 1px 1px #000;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.directory-link:hover {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.directory-link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    flex: none;
+}
+
+.name {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    min-width: 0;
 }
 
-.directory-list a:hover, .directory-list a:focus {
-    background: rgba(26, 128, 196);
-    color: #fff;
-    outline: 2px solid #fff;
-}
-
-.directory-list a li {
+.sub {
+    display: block;
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: 0.8rem;
     overflow: hidden;
     white-space: nowrap;
-    text-overflow: ellipsis;   
+    text-overflow: ellipsis;
+    text-align: left;
 }
 
-.directory-list a li.folder-item:before {
-    content: "📁 ";
-    font-size: 30px;
+.directory-link:hover .sub,
+.directory-link:focus-visible .sub {
+    color: rgba(255, 255, 255, 0.8);
 }
 
-.directory-list a li.file-item:before {
-    content: "📝 ";
-    font-size: 30px;
+.file-item .directory-link {
+    flex-wrap: wrap;
 }
 
-.directory-list a li.drive-item {
+.blocked-item .directory-link,
+.blocked-item .directory-link:hover {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.45);
+    color: var(--muted);
+    background-color: transparent;
+    cursor: not-allowed;
+}
+
+.badge {
+    flex: none;
+    margin-left: auto;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--warning);
+    color: var(--warning);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.drive-item .name {
     font-weight: bold;
-    font-size: 1.2em;
 }
 
-.directory-list a li.drive-item:before {
-    content: "💾 ";
-    font-size: 30px;
+.empty {
+    color: var(--muted);
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.empty-title {
+    color: var(--text);
+    font-size: 1.15rem;
+}
+
+.empty .button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    color: var(--link);
+    text-decoration: none;
+}
+
+.empty .button:hover,
+.empty .button:focus-visible {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 720px) {
+    .head,
+    .search,
+    .app {
+        width: calc(100% - 1.5rem);
+    }
+
+    .head,
+    .search,
+    .app {
+        padding: 1rem 1.1rem;
+    }
+
+    .search select,
+    .search button {
+        flex: 1 1 auto;
+    }
+
+    .status {
+        width: calc(100% - 1.5rem);
+        padding: 0 1.1rem;
+    }
+
+    .directory-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .directory-link {
+        transition: none;
+    }
 }

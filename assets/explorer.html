@@ -1,32 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mesh | {5}</title>
-<style>
-{0}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Mesh · $title</title>
+<link rel="icon" href="$favicon">
+<style nonce="$nonce">
+$style
 </style>
-<script>
-{1}
-</script>
 </head>
 <body>
-<h1 class="head">{4}</h1>
-<div class="search">
-    <select name="category" id="category">
-        <option value="this" selected>This directory</option>
-        <option value="all">Everywhere</option>
-    </select>
-    <input type="search" name="q" id="search-text" placeholder="Search...">
-    <input type="button" id="search-btn" value="Search">
-</div>
+<a class="skip-link" href="#contents">Skip to contents</a>
+<header class="head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">$crumbs</nav>
+    <h1 class="title">$title</h1>
+</header>
+<main id="contents" class="main">
+$search
+$status
 <div class="app">
-{2}
+$listing
 </div>
-</body>
-<script>
-{3}
+</main>
+<form id="open-form" method="post" action="/__open" hidden>
+    <input type="hidden" name="token" value="$token">
+</form>
+<script nonce="$nonce">
+$script
 </script>
+</body>
 </html>
