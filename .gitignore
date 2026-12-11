@@ -1,4 +1,8 @@
 workspace.code-workspace
-*__pycache__
-.vscode
-.idea
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
